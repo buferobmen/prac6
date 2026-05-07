@@ -1,0 +1,101 @@
+<div class="editorial-page">
+  <div class="page-shell">
+    <header class="site-nav">
+      <%= link_to articles_path, class: "brand-pill", "aria-label": "Journal Bloom home" do %>
+        <span class="brand-pill__dot"></span>
+        <span>Journal Bloom</span>
+      <% end %>
+
+      <nav class="site-nav__links" aria-label="Main navigation">
+        <% @navigation.each do |item| %>
+          <a class="tag-chip" href="#stories"><%= item %></a>
+        <% end %>
+        <%= link_to "New article", new_article_path, class: "button button--soft" %>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero-grid">
+        <article class="hero-copy">
+          <p class="eyebrow">AI-crafted editorial homepage</p>
+          <h1>Calmer, sharper, more tactile blog storytelling for a modern Rails magazine.</h1>
+          <p class="hero-copy__lead">
+            This homepage now doubles as the article index: strong hierarchy, warm magazine pacing,
+            and clear entry points into every story without losing the premium editorial feel.
+          </p>
+
+          <div class="hero-copy__actions">
+            <% if @featured_article %>
+              <%= link_to "Read featured", article_path(@featured_article[:id]), class: "button" %>
+            <% end %>
+            <%= link_to "Write a new story", new_article_path, class: "button button--soft" %>
+          </div>
+
+          <div class="stats-row">
+            <% @stats.each do |stat| %>
+              <div class="stat-card">
+                <strong><%= stat[:value] %></strong>
+                <span><%= stat[:label] %></span>
+              </div>
+            <% end %>
+          </div>
+        </article>
+
+        <% if @featured_article %>
+          <aside class="hero-feature" id="featured">
+            <div class="hero-feature__visual" style="--card-start:<%= @featured_article[:accent_start] %>; --card-end:<%= @featured_article[:accent_end] %>;"></div>
+            <span class="tag-chip tag-chip--feature">Featured essay</span>
+            <h2><%= @featured_article[:title] %></h2>
+            <p><%= @featured_article[:summary] %></p>
+          </aside>
+        <% end %>
+      </section>
+
+      <section class="section-head" id="stories">
+        <div>
+          <h2>Editor picks</h2>
+          <p>A complete CRUD flow wrapped in the same AI-generated editorial direction: warm tones, strong typography, and clear story cards.</p>
+        </div>
+      </section>
+
+      <section class="cards-grid">
+        <% @editor_picks.each do |article| %>
+          <article class="story-card">
+            <div class="story-card__visual" style="--card-start:<%= article[:accent_start] %>; --card-end:<%= article[:accent_end] %>;"></div>
+            <span class="tag-chip"><%= article[:category] %></span>
+            <h3><%= article[:title] %></h3>
+            <p><%= article[:summary] %></p>
+            <div class="card-actions">
+              <%= link_to "Open", article_path(article[:id]), class: "button button--mini" %>
+              <%= link_to "Edit", edit_article_path(article[:id]), class: "button button--soft button--mini" %>
+            </div>
+          </article>
+        <% end %>
+      </section>
+
+      <section class="double-panel">
+        <article class="spotlight-panel">
+          <span class="tag-chip tag-chip--dark">This week</span>
+          <h2>Design the content system, then let the stories breathe.</h2>
+          <p>
+            The CRUD pages are intentionally styled as one family: the index attracts,
+            the show page lingers, and the form screens feel like a real editorial workspace.
+          </p>
+          <div class="spotlight-panel__visual"></div>
+        </article>
+
+        <article class="latest-panel">
+          <h2>Latest stories</h2>
+          <div class="latest-list">
+            <% @latest_articles.each do |article| %>
+              <div class="latest-list__item">
+                <span class="tag-chip tag-chip--light"><%= article[:category] %></span>
+                <h3><%= link_to article[:title], article_path(article[:id]) %></h3>
+              </div>
+            <% end %>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>

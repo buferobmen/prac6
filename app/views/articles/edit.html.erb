@@ -1,0 +1,22 @@
+<div class="editorial-page">
+  <div class="page-shell">
+    <header class="site-nav">
+      <%= link_to articles_path, class: "brand-pill" do %>
+        <span class="brand-pill__dot"></span>
+        <span>Journal Bloom</span>
+      <% end %>
+    </header>
+
+    <section class="form-shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">AI-designed edit page</p>
+          <h2>Refine the story</h2>
+          <p>Adjust copy, colors, and reading rhythm without leaving the editorial mood of the product.</p>
+        </div>
+      </div>
+
+      <%= render "form", article: @article, url: article_path(@article[:id]), method: :patch, submit_label: "Update article" %>
+    </section>
+  </div>
+</div>

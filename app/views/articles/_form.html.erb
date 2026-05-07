@@ -1,0 +1,61 @@
+<% errors = article[:errors] || [] %>
+
+<% if errors.any? %>
+  <div class="form-alert" role="alert">
+    <h2>We still need a few details</h2>
+    <ul>
+      <% errors.each do |error| %>
+        <li><%= error %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with scope: :article, url: url, method: method, class: "editorial-form" do |form| %>
+  <div class="form-grid">
+    <label class="field">
+      <span>Title</span>
+      <%= form.text_field :title, value: article[:title], placeholder: "A headline with editorial gravity" %>
+    </label>
+
+    <label class="field">
+      <span>Category</span>
+      <%= form.text_field :category, value: article[:category], placeholder: "Essay, Story, Interview..." %>
+    </label>
+
+    <label class="field">
+      <span>Author</span>
+      <%= form.text_field :author, value: article[:author], placeholder: "Writer name" %>
+    </label>
+
+    <label class="field">
+      <span>Read time</span>
+      <%= form.number_field :read_time, value: article[:read_time], min: 1 %>
+    </label>
+
+    <label class="field">
+      <span>Accent start</span>
+      <%= form.color_field :accent_start, value: article[:accent_start] %>
+    </label>
+
+    <label class="field">
+      <span>Accent end</span>
+      <%= form.color_field :accent_end, value: article[:accent_end] %>
+    </label>
+  </div>
+
+  <label class="field">
+    <span>Summary</span>
+    <%= form.text_area :summary, value: article[:summary], rows: 3, placeholder: "Short teaser for cards and index sections" %>
+  </label>
+
+  <label class="field">
+    <span>Body</span>
+    <%= form.text_area :body, value: article[:body], rows: 10, placeholder: "Full story body" %>
+  </label>
+
+  <div class="form-actions">
+    <%= form.submit submit_label, class: "button" %>
+    <%= link_to "Back to index", articles_path, class: "button button--soft" %>
+  </div>
+<% end %>

@@ -1,0 +1,60 @@
+<div class="editorial-page">
+  <div class="page-shell">
+    <header class="site-nav">
+      <%= link_to articles_path, class: "brand-pill" do %>
+        <span class="brand-pill__dot"></span>
+        <span>Journal Bloom</span>
+      <% end %>
+
+      <nav class="site-nav__links" aria-label="Article actions">
+        <%= link_to "Back to index", articles_path, class: "tag-chip" %>
+        <%= link_to "Edit", edit_article_path(@article[:id]), class: "button button--soft" %>
+      </nav>
+    </header>
+
+    <article class="article-show">
+      <div class="article-show__hero">
+        <span class="tag-chip"><%= @article[:category] %></span>
+        <h1><%= @article[:title] %></h1>
+        <p><%= @article[:summary] %></p>
+        <div class="article-meta">
+          <span><%= @article[:author] %></span>
+          <span><%= @article[:read_time] %> min read</span>
+        </div>
+      </div>
+
+      <div class="article-show__visual" style="--card-start:<%= @article[:accent_start] %>; --card-end:<%= @article[:accent_end] %>;"></div>
+
+      <div class="article-body">
+        <% @article[:body].to_s.split(/\r?\n\r?\n/).each do |paragraph| %>
+          <p><%= paragraph %></p>
+        <% end %>
+      </div>
+
+      <div class="article-actions">
+        <%= link_to "Edit this story", edit_article_path(@article[:id]), class: "button" %>
+        <%= button_to "Delete", article_path(@article[:id]), method: :delete, class: "button button--soft", form: { data: { turbo_confirm: "Delete this article?" } } %>
+      </div>
+    </article>
+
+    <section class="related-section">
+      <div class="section-head">
+        <div>
+          <h2>Related reads</h2>
+          <p>More stories from the same editorial system.</p>
+        </div>
+      </div>
+
+      <section class="cards-grid">
+        <% @related_articles.each do |article| %>
+          <article class="story-card">
+            <div class="story-card__visual" style="--card-start:<%= article[:accent_start] %>; --card-end:<%= article[:accent_end] %>;"></div>
+            <span class="tag-chip"><%= article[:category] %></span>
+            <h3><%= article[:title] %></h3>
+            <p><%= article[:summary] %></p>
+          </article>
+        <% end %>
+      </section>
+    </section>
+  </div>
+</div>

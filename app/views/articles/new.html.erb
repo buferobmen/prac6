@@ -1,0 +1,22 @@
+<div class="editorial-page">
+  <div class="page-shell">
+    <header class="site-nav">
+      <%= link_to articles_path, class: "brand-pill" do %>
+        <span class="brand-pill__dot"></span>
+        <span>Journal Bloom</span>
+      <% end %>
+    </header>
+
+    <section class="form-shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">AI-designed create page</p>
+          <h2>Compose a new story</h2>
+          <p>Write inside the same editorial system that powers the homepage and reading view.</p>
+        </div>
+      </div>
+
+      <%= render "form", article: @article, url: articles_path, method: :post, submit_label: "Create article" %>
+    </section>
+  </div>
+</div>

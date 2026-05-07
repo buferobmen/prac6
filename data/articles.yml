@@ -1,0 +1,68 @@
+---
+- id: a1b2c3d4
+  title: The homepage becomes a calm editorial stage
+  category: Design note
+  author: Alina Hart
+  summary: A homepage that acts as a magazine cover, with slower pacing, richer hierarchy,
+    and warmer transitions between stories.
+  body: |-
+    Strong blog frontends do not need to mimic newsfeeds. They can feel quieter, slower, and more intentional.
+
+    This editorial direction treats the homepage as a cover page first and an archive second. Featured stories create desire, while cards and lists remain easy to scan.
+
+    The same language now extends across index, show, new, and edit so the CRUD flow feels like one product, not four disconnected templates.
+  read_time: '5'
+  accent_start: "#f0ddc3"
+  accent_end: "#ca7b4d"
+  created_at: '2026-05-07T17:00:00Z'
+  updated_at: '2026-05-07T17:00:00Z'
+- id: e5f6g7h8
+  title: Why article forms deserve the same care as published pages
+  category: Workflow
+  author: Mira Sol
+  summary: Publishing interfaces shape the quality of writing, so the create and edit
+    screens should feel purposeful instead of utilitarian.
+  body: "Editorial tools shape behavior. When a form feels mechanical, the writing
+    often becomes mechanical too.\r\n\r\nA warmer composition surface helps authors
+    think in rhythm: title, summary, body, and presentation choices all feel connected.\r\n\r\nThat
+    is why this CRUD set gives form screens their own strong visual identity while
+    prese"
+  read_time: '6'
+  accent_start: "#edd7ba"
+  accent_end: "#c46f45"
+  created_at: '2026-05-06T17:00:00Z'
+  updated_at: '2026-05-07T18:13:45Z'
+- id: i9j0k1l2
+  title: Designing show pages that invite lingering
+  category: Essay
+  author: Rowan Vale
+  summary: A show page should feel less like a utility route and more like a reading
+    room with texture, breathing space, and visible authorship.
+  body: |-
+    Reading views carry the emotional payoff of a blog. They are where trust is either deepened or lost.
+
+    Spacious typography, measured line length, and a restrained visual accent can make even compact content feel premium.
+
+    The result is a Rails show template that feels authored, not generic.
+  read_time: '4'
+  accent_start: "#f4e0ca"
+  accent_end: "#d08856"
+  created_at: '2026-05-05T17:00:00Z'
+  updated_at: '2026-05-05T17:00:00Z'
+- id: m3n4o5p6
+  title: Building a coherent CRUD story system without extra gems
+  category: Rails
+  author: Noa Finch
+  summary: A lightweight YAML-backed content store can be enough for design exercises,
+    prototypes, and presentation-ready Rails demos.
+  body: |-
+    Not every design-oriented Rails task needs a full database migration before the UI can be explored.
+
+    For this project, a small file-backed store keeps the CRUD loop working while allowing the visual system to take center stage.
+
+    Later, the same controller and views can be moved to Active Record with minimal template changes.
+  read_time: '7'
+  accent_start: "#e8cfb7"
+  accent_end: "#b7643b"
+  created_at: '2026-05-04T17:00:00Z'
+  updated_at: '2026-05-04T17:00:00Z'
