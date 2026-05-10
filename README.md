@@ -1,40 +1,64 @@
-# Journal Bloom Rails
+Journal Bloom Rails
+Ruby on Rails blog app with an AI-styled editorial interface for all main CRUD pages:
 
-Minimal Ruby on Rails app for an editorial-style blog homepage.
 
-## What's inside
+articles#index
 
-- `HomeController#index` as the root page
-- magazine-style homepage layout
-- styles served through `propshaft`
+articles#show
 
-## Run on Windows
+articles#new
 
-1. Install gems:
+articles#edit
 
-```powershell
-bundle install
-```
 
-2. Start the server with one of these commands:
+The root route points to the article index.
 
-```powershell
-.\start.ps1
-```
+Run the app
+Open PowerShell in the project folder:
 
-or
+powershell
 
-```powershell
-.\start.cmd
-```
 
-3. Open:
 
-```text
+cd "C:\Users\alina\OneDrive\Documents\New project\blog_rails"
+
+
+
+Start the Rails server:
+
+powershell
+
+
+
+bundle exec rails server
+
+
+
+Then open:
+
+text
+
+
+
 http://127.0.0.1:3000
-```
 
-## Notes
 
-- The project includes `bin/rails`, which Rails expects for app boot.
-- The Windows launch scripts clear `RUBYOPT` before boot in case Ruby was started with incompatible options.
+
+Useful routes
+
+/ -> article index
+
+/articles/new -> create page
+
+/articles/:id -> show page
+
+/articles/:id/edit -> edit page
+
+
+Notes
+
+bundle install is only for installing dependencies if they are missing. It is not the command that starts the app.
+
+Article data is stored in data/articles.yml.
+
+The project uses a lightweight file-backed store instead of a database.
